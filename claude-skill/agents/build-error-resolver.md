@@ -24,6 +24,16 @@ If CLI build is unavailable:
 - Copy full compiler/linker output
 - Share the exact error lines and file paths
 
+If CS+ CLI is available:
+- Use CubeSuite+.exe with `/bb` (build), `/br` (rebuild), `/bcb` (clean+build), `/bc` (clean)
+- Capture the command prompt output as the build log
+- Use `/odp` to output dependency info if requested
+
+CS+ CLI convenience (project-local):
+- Keep CS+ path in `claude-skill/config/csplus.json` (`csplus_exe`)
+- Find the `.mtpj` inside the repo (glob `**/*.mtpj`)
+- Prefer `/br` (rebuild) for consistent clean builds
+
 ## Error Resolution Workflow
 
 1. **Collect errors** and group by file

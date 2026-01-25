@@ -20,6 +20,7 @@ Invoke this skill:
 - Build using IDE (e2 studio / IAR / Keil)
 - Capture compiler/linker output
 - If build fails, STOP and fix before continuing
+ - If CS+ CLI is available, use `/br` (rebuild) or `/bcb` (clean+build) and capture command output
 
 ### Phase 2: Static Analysis
 - Run clang-tidy/cppcheck if available

@@ -5,6 +5,9 @@ Incrementally fix embedded C build errors:
 1. Run build:
    - If CLI build is unavailable, use IDE build (e2 studio / IAR / Keil) and capture the error log.
    - Paste the full compiler/linker output into the session.
+   - If CS+ CLI is available, locate the `.mtpj` in the repo and run `/br` (rebuild) for clean builds.
+   - Keep CS+ path in `claude-skill/config/csplus.json` and reuse it for builds.
+   - Capture the command prompt output as the build log.
 
 2. Parse error output:
    - Group by file

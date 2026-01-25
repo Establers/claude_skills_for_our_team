@@ -4,6 +4,9 @@ Sync documentation from source-of-truth:
 
 1. Read build configuration
    - IDE project settings (e2 studio / IAR / Keil)
+   - If CS+ CLI is available, document `/bb` (build), `/br` (rebuild), `/bcb` (clean+build), `/bc` (clean)
+   - If dependency output is needed, note `/odp` and output folder behavior
+   - If present, read `claude-skill/config/csplus.json` for `csplus_exe`, `mtpj_glob`, and default build mode
    - Generate build & flash steps as GUI instructions
 
 2. Read config headers (e.g., config/*.h)

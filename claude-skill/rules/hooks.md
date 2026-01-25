@@ -11,7 +11,7 @@
 ### PreToolUse
 - **debug server blocker**: Blocks OpenOCD/J-Link/pyOCD servers outside tmux for log access
 - **git push review**: Opens editor for review before push
-- **doc blocker**: Blocks creation of unnecessary .md/.txt files
+- **doc blocker**: Blocks creation of unnecessary .md/.txt files (SKILL.md allowed; docs/codemaps/.reports/learned paths allowed)
 
 ### PostToolUse
 - **PR creation**: Logs PR URL and GitHub Actions status

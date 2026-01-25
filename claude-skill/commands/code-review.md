@@ -11,7 +11,7 @@ Comprehensive security and quality review of uncommitted changes:
 - Unsafe string APIs (strcpy/sprintf/strcat/gets)
 - Integer overflow/underflow in size/offset math
 - Missing bounds checks on external inputs (UART/CAN/SPI/Network)
-- Concurrency hazards (ISR/task data races, missing critical sections)
+- Concurrency hazards (ISR/main-loop data races, missing critical sections)
 - Hardcoded secrets/keys/certificates
 
 **Code Quality (HIGH):**
@@ -26,7 +26,7 @@ Comprehensive security and quality review of uncommitted changes:
 - Magic numbers without named constants
 - Recursion or VLAs in embedded code
 - Blocking calls inside ISRs
-- Missing tests for new logic
+- Missing manual verification evidence for new logic
 - Logging in tight loops without rate limiting
 
 3. Generate report with:

@@ -8,6 +8,64 @@
 - **릴리즈 노트**: 변경 요약 시 `firmware-release-notes` 스킬 사용
 
 > 이 레포는 템플릿 성격이므로, 실제 제품 코드/규칙이 생기면 각 SKILL을 맞춤 수정하세요.
+
+## What’s Inside (구성 소개)
+- **agents/**: 코드리뷰, 빌드 에러 분석, 문서 갱신 등 역할별 에이전트 지침
+- **commands/**: /plan, /tdd(테스트리스), /build-fix, /update-codemaps 등 명령 정의
+- **rules/**: 코딩 스타일, 보안, 테스트(수동 검증), Git 워크플로우 규칙
+- **skills/**: 임베디드 베어메탈 특화 스킬 모음
+  - coding-standards, embedded-patterns, requirements-to-code
+  - diff-impact-tc, firmware-release-notes
+  - eval-harness, verification-loop
+  - continuous-learning, strategic-compact, security-review, tdd-workflow
+- **config/**: 도구 설정(예: `csplus.json`으로 CS+ CLI 경로/mtpj 검색 패턴)
+
+## Skills Catalog (각 스킬 설명)
+- **coding-standards**: 임베디드 C 코딩 표준/규칙(중괄호 스타일, 정적 변수 초기화 규칙 포함)
+- **embedded-patterns**: HAL/드라이버 레이어링, 상태기계, 링버퍼 등 펌웨어 패턴
+- **requirements-to-code**: 요구조건을 bare-metal 설계 + 코드 스켈레톤으로 변환
+- **diff-impact-tc**: diff 기반 영향 범위 분석 + 회귀 테스트 후보 도출
+- **firmware-release-notes**: 변경사항 기반 릴리즈 노트 요약
+- **eval-harness**: 임베디드 EDD 평가 프레임워크(증빙 중심 평가 템플릿)
+- **verification-loop**: IDE 빌드/정적분석/수동 검증 체크리스트
+- **security-review**: 펌웨어 보안 체크리스트(입력 검증, 안전 API 등)
+- **tdd-workflow**: 테스트 불가 환경의 spec-first 수동 검증 워크플로우
+- **continuous-learning**: 세션에서 재사용 패턴 자동 추출
+- **strategic-compact**: 컨텍스트 압축 타이밍 안내
+- **project-guidelines-example**: bare-metal 프로젝트 가이드 템플릿(후에 제품 기준으로 교체)
+
+## 제품 코드베이스 적용 체크리스트 (IDE/CS+ 기준)
+1. **레포 접근 정보 준비**
+   - GitLab URL
+   - PAT(필요 시) → 로컬 환경 변수/자격증명 저장소에만 보관
+2. **로컬 환경 변수(예시)**
+   - `CSPLUS_EXE` = CubeSuite+.exe 경로 (선택)
+   - `CSPLUS_PROJECT` = *.mtpj 경로
+   - `CSPLUS_BUILD_MODE` = Debug/Release 등 빌드 모드 이름
+3. **CS+ CLI 빌드/리빌드 명령**
+   - `/bb` 빌드, `/br` 리빌드, `/bcb` 클린+빌드, `/bc` 클린
+   - `/bol`로 Build Options List 출력 가능
+   - `/odp`로 dependency 정보 파일 출력 가능(기본은 QualityRecord 폴더 생성)
+   - `/odp`는 **문법 오류 정보가 나오지 않으므로** 먼저 빌드 오류 유무를 확인
+   - 빌드 실행 결과는 **커맨드 프롬프트로 출력**되므로 로그로 캡처 가능
+4. **CS+ 경로/프로젝트 설정 파일 (권장)**
+   - `claude-skill/config/csplus.json`에 CS+ 경로와 mtpj 검색 패턴을 저장
+   - 예시:
+     ```json
+     {
+       "csplus_exe": "C:\\Program Files\\Renesas\\CS+\\CubeSuite+.exe",
+       "project_search_roots": ["."],
+       "mtpj_glob": "**/*.mtpj",
+       "default_build_mode": "Debug"
+     }
+     ```
+4. **Git 히스토리/변경 분석(선택)**
+   - PAT 제공 시 커밋/변경 분석을 통한 영향 범위/리그레션 후보 추출 가능
+
+# CS+ CLI 예시 (Rebuild)
+```
+"C:\Program Files\Renesas\CS+\CubeSuite+.exe" /br Debug "C:\project\firmware.mtpj"
+```
 # Usage Example (update-codemaps)
 예시 상황: 팀 코드가 있을 때 “구조 정리”를 요청하는 경우
 
@@ -63,5 +121,3 @@ Output (요약):
   - `claude-skill/skills/frontend-patterns.md` → `claude-skill/skills/embedded-patterns/SKILL.md`
 
 # claude_skills_for_our_team
-
-

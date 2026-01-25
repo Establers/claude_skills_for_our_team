@@ -1,0 +1,9 @@
+{
+  "csplus_exe": "C:\\Program Files\\Renesas\\CS+\\CubeSuite+.exe",
+  "project_search_roots": [
+    "."
+  ],
+  "mtpj_glob": "**/*.mtpj",
+  "default_build_mode": "Debug",
+  "build_command_template": "\"{csplus_exe}\" /br {build_mode} \"{mtpj_path}\""
+}

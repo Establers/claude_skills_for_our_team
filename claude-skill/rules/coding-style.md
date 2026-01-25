@@ -28,7 +28,7 @@ MANY SMALL FILES > FEW LARGE FILES:
 - High cohesion, low coupling
 - 200-400 lines typical, 800 max
 - One module per file pair: `module.c` + `module.h`
-- Keep ISR code minimal; defer work to tasks
+- Keep ISR code minimal; defer work to main loop or deferred handlers
 
 ## Error Handling
 
