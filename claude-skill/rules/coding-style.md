@@ -74,3 +74,10 @@ Before marking work complete:
 - [ ] No hidden heap allocation in hot paths
 - [ ] Use fixed-width types (`uint32_t`, `int16_t`)
 - [ ] Volatile used only for hardware registers or ISR-shared flags
+- [ ] No off-by-one errors (bounds, len-1)
+- [ ] No array index out-of-bounds risks
+- [ ] No assignment-vs-comparison mistakes (`=` vs `==`)
+- [ ] No operator precedence pitfalls (use parentheses)
+- [ ] No signed/unsigned mixing hazards
+- [ ] `sizeof` used on the correct object (array vs pointer)
+- [ ] All variables initialized before use

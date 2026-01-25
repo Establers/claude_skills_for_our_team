@@ -46,6 +46,14 @@ Provide feedback organized by priority:
 - Misuse of volatile for synchronization
 - Brace style not on next line (team rule)
 - Static variables without explicit clear/init location **and call site** (team rule)
+- Off-by-one errors in loops (bounds, len-1)
+- Array index out-of-bounds risks
+- Assignment vs comparison mistakes (`=` vs `==`)
+- Logic errors (`&&`/`||`) and inverted conditions
+- Operator precedence pitfalls (missing parentheses)
+- Signed/unsigned mixing causing underflow/overflow
+- `sizeof` misuse (pointer vs array)
+- Uninitialized variables or stale flags
 
 ## Performance (MEDIUM)
 

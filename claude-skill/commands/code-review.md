@@ -21,6 +21,14 @@ Comprehensive security and quality review of uncommitted changes:
 - Missing error handling / ignored return values
 - Misuse of volatile (used for thread safety instead of atomics/critical sections)
 - Dynamic allocation in runtime/ISR paths
+- Off-by-one errors in loops (bounds, len-1)
+- Array index out-of-bounds risks
+- Assignment vs comparison mistakes (`=` vs `==`)
+- Logic errors (`&&`/`||`) and inverted conditions
+- Operator precedence pitfalls (missing parentheses)
+- Signed/unsigned mixing causing underflow/overflow
+- `sizeof` misuse (pointer vs array)
+- Uninitialized variables or stale flags
 
 **Best Practices (MEDIUM):**
 - Magic numbers without named constants
