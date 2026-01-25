@@ -1,4 +1,26 @@
-﻿# Changelog (embedded C bare-metal 전환)
+﻿# About
+이 프로젝트는 **Claude/Copilot용 커스텀 스킬/룰 세트**입니다. `claude-skill/` 폴더를 사용해 **임베디드 C 베어메탈 개발**에 맞는 코드 리뷰, 코딩 스탠다드, 요구조건 기반 코드 스켈레톤, 변경 영향 분석, 릴리즈 노트 등을 제공합니다.
+
+## How to Use (요약)
+- **스킬 적용**: `claude-skill/skills/*/SKILL.md` 내용을 Copilot/Claude 환경에 반영
+- **코드 작성/리뷰**: 코딩 시점에 `coding-standards`, `code-reviewer`, `requirements-to-code` 스킬이 주로 동작
+- **변경 영향 분석**: 변경 diff 입력 시 `diff-impact-tc` 스킬 사용
+- **릴리즈 노트**: 변경 요약 시 `firmware-release-notes` 스킬 사용
+
+> 이 레포는 템플릿 성격이므로, 실제 제품 코드/규칙이 생기면 각 SKILL을 맞춤 수정하세요.
+# Usage Example (update-codemaps)
+예시 상황: 팀 코드가 있을 때 “구조 정리”를 요청하는 경우
+
+```
+User: update-codemaps
+
+Output (요약):
+- codemaps/architecture.md: 전체 모듈 구조와 데이터 흐름
+- codemaps/app.md: main loop, ISR, 핵심 상태기계 요약
+- codemaps/drivers.md: 드라이버/ HAL/ BSP 목록과 역할
+- codemaps/interrupts.md: ISR 벡터/핸들러 요약
+```
+# Changelog (embedded C bare-metal 전환)
 - Settings: `claude-skill/settings.json`
   - 디버그 서버(OpenOCD/J-Link/pyOCD 등) tmux 강제
   - CLI 빌드 관련 tmux 리마인더 제거 (IDE 빌드 전제)
@@ -41,3 +63,5 @@
   - `claude-skill/skills/frontend-patterns.md` → `claude-skill/skills/embedded-patterns/SKILL.md`
 
 # claude_skills_for_our_team
+
+
